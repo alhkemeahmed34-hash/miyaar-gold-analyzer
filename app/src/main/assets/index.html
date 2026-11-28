@@ -180,6 +180,7 @@
   .table-responsive {
     width: 100%;
     overflow-x: auto;
+    direction: rtl;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -1345,6 +1346,9 @@
   function initTableDOM() {
     const tbody = document.getElementById('samplesBody');
     tbody.innerHTML = '';
+    // Always open the wide analysis table at its rightmost (first) column on RTL screens.
+    const tableScroller = document.querySelector('.table-responsive');
+    if (tableScroller) tableScroller.scrollLeft = 0;
 
     for (let i = 0; i < NUM_ROWS; i++) {
       const tr = document.createElement('tr');
